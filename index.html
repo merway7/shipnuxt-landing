@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShipNuxt — Production-Ready Nuxt 4 SaaS Starter Kit</title>
+  <meta name="description" content="Ship your SaaS in days, not months. A complete Nuxt 4 starter kit with auth, billing, dashboard, and admin panel. $49 one-time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #111113;
+      --bg-tertiary: #18181b;
+      --bg-card: #1c1c20;
+      --border: #27272a;
+      --border-light: #3f3f46;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #22c55e;
+      --accent-dim: #16a34a;
+      --accent-glow: rgba(34, 197, 94, 0.15);
+      --accent-glow-strong: rgba(34, 197, 94, 0.25);
+      --purple: #a78bfa;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ---- Utility ---- */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    .text-accent { color: var(--accent); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .text-center { text-align: center; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ---- Animations ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px var(--accent-glow), 0 0 60px rgba(34,197,94,0.05); }
+      50% { box-shadow: 0 0 30px var(--accent-glow-strong), 0 0 80px rgba(34,197,94,0.1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.7s ease-out both;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out both;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* ---- Nav ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.025em;
+    }
+    nav .logo span { color: var(--accent); }
+    nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    nav .nav-links a {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--text-primary); }
+
+    /* ---- Buttons ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dim);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 24px var(--accent-glow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      color: var(--text-primary);
+      border-color: var(--border-light);
+      background: var(--bg-tertiary);
+    }
+    .btn-large {
+      padding: 1rem 2.25rem;
+      font-size: 1rem;
+      border-radius: 12px;
+    }
+
+    /* ---- Sections ---- */
+    section {
+      padding: 6rem 0;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      padding: 10rem 0 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      max-width: 720px;
+    }
+    .hero .subtitle {
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .price-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .price-badge strong {
+      font-size: 1.125rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stats .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .hero-stats .stat-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ---- Problem ---- */
+    .problem {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .problem h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .problem .lead {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .pain-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+    }
+    .pain-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .pain-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .pain-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .pain-card .time {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+      padding: 0.25rem 0.625rem;
+      border-radius: 100px;
+    }
+
+    /* ---- Features ---- */
+    .features h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .features .lead {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      margin-bottom: 3.5rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .feature-item {
+      padding: 2rem;
+      background: var(--bg-primary);
+      transition: background 0.3s ease;
+    }
+    .feature-item:hover {
+      background: var(--bg-secondary);
+    }
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+    }
+    .feature-item h3 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .feature-item p {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ---- Tech Stack ---- */
+    .stack {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stack h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .stack .lead {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .stack-item {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 1.125rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stack-item:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+    .stack-item .stack-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .stack-item .stack-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .stack-item .stack-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Code Preview ---- */
+    .code-preview h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .code-preview .lead {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .code-window {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #0d0d10;
+    }
+    .code-window-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.25rem;
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-light);
+    }
+    .code-filename {
+      margin-left: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    }
+    .code-body {
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    .code-body pre {
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      white-space: pre;
+      margin: 0;
+    }
+    .code-body .kw { color: var(--purple); }
+    .code-body .fn { color: var(--blue); }
+    .code-body .str { color: var(--accent); }
+    .code-body .cm { color: var(--text-muted); font-style: italic; }
+    .code-body .type { color: var(--amber); }
+    .code-body .op { color: var(--text-muted); }
+
+    .code-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-tab {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.75rem;
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border);
+      background: var(--bg-tertiary);
+    }
+    .code-tab.active {
+      color: var(--text-primary);
+      background: #0d0d10;
+    }
+
+    /* ---- Comparison ---- */
+    .comparison h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 3rem;
+    }
+    .comparison-table {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 1.125rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .comp-row.header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .comp-row .name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .comp-row .price-col {
+      text-align: right;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .comp-row .note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .comp-row.highlight {
+      background: var(--accent-glow);
+      border-radius: 10px;
+      border-bottom: none;
+      margin: 0.5rem 0;
+    }
+    .comp-row.highlight .name {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .comp-row.highlight .price-col {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.125rem;
+    }
+
+    /* ---- Pricing ---- */
+    .pricing {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .pricing .lead {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+    }
+    .pricing-card {
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1px solid var(--accent);
+      background: var(--bg-primary);
+      overflow: hidden;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    .pricing-card-header {
+      padding: 2.5rem 2.5rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-card-header .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .pricing-card-header .price {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .pricing-card-header .price-note {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .pricing-card-body {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+    .pricing-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    .pricing-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+    .pricing-list li .check {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+    .pricing-card .btn {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+    .pricing-card .guarantee {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- FAQ ---- */
+    .faq h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 3rem;
+    }
+    .faq-grid {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+    .faq-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.625rem;
+    }
+    .faq-item p {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ---- Final CTA ---- */
+    .final-cta {
+      padding: 8rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .final-cta p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .hero { padding: 7rem 0 4rem; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-card-header, .pricing-card-body { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .comp-row { padding: 1rem; }
+      nav .nav-links .hide-mobile { display: none; }
+      .final-cta { padding: 5rem 0; }
+    }
+    @media (max-width: 480px) {
+      .stack-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="inner">
+    <div class="logo">Ship<span>Nuxt</span></div>
+    <ul class="nav-links">
+      <li class="hide-mobile"><a href="#features">Features</a></li>
+      <li class="hide-mobile"><a href="#pricing">Pricing</a></li>
+      <li class="hide-mobile"><a href="#faq">FAQ</a></li>
+      <li><a href="https://merwander.gumroad.com/l/shipnuxt" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.8125rem;">Get ShipNuxt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="animate-fade-up">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Nuxt 4.2 &middot; TypeScript &middot; Production-ready
+      </div>
+    </div>
+    <h1 class="animate-fade-up delay-1">Ship your SaaS<br>in days, not months</h1>
+    <p class="subtitle animate-fade-up delay-2">A complete Nuxt 4 starter kit with authentication, Stripe billing, dashboard, and admin panel. Stop rebuilding the same infrastructure. Start building your product.</p>
+    <div class="hero-actions animate-fade-up delay-3">
+      <a href="https://merwander.gumroad.com/l/shipnuxt" class="btn btn-primary btn-large">
+        Get ShipNuxt &mdash; $49
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#demo" class="btn btn-secondary btn-large">Preview Demo</a>
+    </div>
+    <div class="hero-stats animate-fade-up delay-4">
+      <div>
+        <div class="stat-value">44</div>
+        <div class="stat-label">Files, fully configured</div>
+      </div>
+      <div>
+        <div class="stat-value">125+</div>
+        <div class="stat-label">UI components included</div>
+      </div>
+      <div>
+        <div class="stat-value">$49</div>
+        <div class="stat-label">One-time payment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="container text-center">
+    <h2>Every SaaS starts the same way</h2>
+    <p class="lead">You have a great idea. Then you spend weeks on auth, billing, and dashboards before writing a single line of product code.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="icon">&#128274;</div>
+        <h3>Authentication</h3>
+        <p>Email/password, OAuth providers, email verification, password reset, session management, middleware guards...</p>
+        <span class="time">~1-2 weeks</span>
+      </div>
+      <div class="pain-card">
+        <div class="icon">&#128179;</div>
+        <h3>Stripe billing</h3>
+        <p>Checkout sessions, subscription management, webhook handlers, customer portal, plan gating, trial logic...</p>
+        <span class="time">~1-2 weeks</span>
+      </div>
+      <div class="pain-card">
+        <div class="icon">&#128187;</div>
+        <h3>Dashboard &amp; admin</h3>
+        <p>Sidebar navigation, responsive layout, user settings, admin panel, role-based access, user management...</p>
+        <span class="time">~1 week</span>
+      </div>
+      <div class="pain-card">
+        <div class="icon">&#128268;</div>
+        <h3>Wiring it all together</h3>
+        <p>Database schemas, ORM setup, email service, TypeScript config, deployment, environment variables, testing...</p>
+        <span class="time">~1 week</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container text-center">
+    <h2>Everything you need, nothing you don't</h2>
+    <p class="lead">44 files. Every one serves a purpose. No bloat, no dead code, no "TODO" comments.</p>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">&#128272;</div>
+        <h3>Better Auth</h3>
+        <p>Email/password + Google and GitHub OAuth. Email verification, password reset, session management. All wired up.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#128179;</div>
+        <h3>Stripe billing</h3>
+        <p>Checkout sessions, subscription management, webhook handlers, and customer portal. Plans and pricing pre-configured.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#128450;</div>
+        <h3>Drizzle ORM</h3>
+        <p>Type-safe database queries. SQLite for local dev, Turso for production. Schema and migrations included.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#9993;</div>
+        <h3>Resend emails</h3>
+        <p>Transactional emails for verification, password reset, and welcome messages. Templates ready to customize.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#128202;</div>
+        <h3>Dashboard</h3>
+        <p>Collapsible sidebar navigation, responsive layout, user settings page. The shell your app lives in.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#128737;</div>
+        <h3>Admin panel</h3>
+        <p>User management, activity overview, and admin-only routes with role-based middleware protection.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#127912;</div>
+        <h3>Nuxt UI v4</h3>
+        <p>125+ components, Tailwind v4, dark mode, color themes. Beautiful UI out of the box with full customization.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#127968;</div>
+        <h3>Landing page</h3>
+        <p>Marketing landing page template with hero, features, pricing table, and FAQ. Launch-ready from day one.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#128736;</div>
+        <h3>TypeScript</h3>
+        <p>Full type safety across the entire stack. Server routes, composables, components, and database queries. Zero any.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="stack" id="stack">
+  <div class="container text-center">
+    <h2>A modern, focused stack</h2>
+    <p class="lead">Every choice is intentional. No legacy baggage, no half-baked integrations.</p>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(0,220,130,0.1); color: #00dc82;">&#9650;</div>
+        <div>
+          <div class="stack-name">Nuxt 4.2</div>
+          <div class="stack-desc">app/ directory structure</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(96,165,250,0.1); color: #60a5fa;">&#9632;</div>
+        <div>
+          <div class="stack-name">Nuxt UI v4</div>
+          <div class="stack-desc">125+ components</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(56,189,248,0.1); color: #38bdf8;">&#10052;</div>
+        <div>
+          <div class="stack-name">Tailwind v4</div>
+          <div class="stack-desc">Utility-first CSS</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(251,191,36,0.1); color: #fbbf24;">&#128274;</div>
+        <div>
+          <div class="stack-name">Better Auth</div>
+          <div class="stack-desc">OAuth + email/password</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(139,92,246,0.1); color: #8b5cf6;">&#128179;</div>
+        <div>
+          <div class="stack-name">Stripe</div>
+          <div class="stack-desc">Subscriptions + checkout</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(52,211,153,0.1); color: #34d399;">&#128450;</div>
+        <div>
+          <div class="stack-name">Drizzle ORM</div>
+          <div class="stack-desc">SQLite / Turso</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(244,114,182,0.1); color: #f472b6;">&#9993;</div>
+        <div>
+          <div class="stack-name">Resend</div>
+          <div class="stack-desc">Transactional emails</div>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon" style="background: rgba(96,165,250,0.1); color: #60a5fa;">TS</div>
+        <div>
+          <div class="stack-name">TypeScript</div>
+          <div class="stack-desc">End-to-end type safety</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Code Preview -->
+<section class="code-preview">
+  <div class="container text-center">
+    <h2>Clean code you'll actually enjoy reading</h2>
+    <p class="lead">No spaghetti, no workarounds. Just well-structured, typed, production-grade code.</p>
+    <div class="code-window">
+      <div class="code-window-header">
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+        <span class="code-dot"></span>
+      </div>
+      <div class="code-tabs">
+        <div class="code-tab active">server/api/stripe/webhook.post.ts</div>
+      </div>
+      <div class="code-body">
+<pre><span class="kw">export default</span> <span class="fn">defineEventHandler</span>(<span class="kw">async</span> (event) <span class="kw">=&gt;</span> {
+  <span class="kw">const</span> { stripeEvent, stripe } <span class="op">=</span> <span class="kw">await</span> <span class="fn">verifyStripeWebhook</span>(event)
+
+  <span class="kw">switch</span> (stripeEvent.type) {
+    <span class="kw">case</span> <span class="str">'checkout.session.completed'</span>:
+      <span class="kw">const</span> session <span class="op">=</span> stripeEvent.data.object
+      <span class="kw">await</span> <span class="fn">activateSubscription</span>({
+        userId: session.metadata<span class="op">!</span>.userId,
+        customerId: session.customer <span class="kw">as</span> <span class="type">string</span>,
+        subscriptionId: session.subscription <span class="kw">as</span> <span class="type">string</span>,
+      })
+      <span class="kw">break</span>
+
+    <span class="kw">case</span> <span class="str">'customer.subscription.updated'</span>:
+      <span class="kw">const</span> sub <span class="op">=</span> stripeEvent.data.object
+      <span class="kw">await</span> <span class="fn">syncSubscriptionStatus</span>(sub.id, sub.status)
+      <span class="kw">break</span>
+
+    <span class="kw">case</span> <span class="str">'customer.subscription.deleted'</span>:
+      <span class="kw">await</span> <span class="fn">cancelSubscription</span>(stripeEvent.data.object.id)
+      <span class="kw">break</span>
+  }
+
+  <span class="kw">return</span> { received: <span class="str">true</span> }
+})</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="comparison">
+  <div class="container text-center">
+    <h2>Save hundreds compared to alternatives</h2>
+    <div class="comparison-table">
+      <div class="comp-row header">
+        <span>Starter kit</span>
+        <span>Price</span>
+      </div>
+      <div class="comp-row">
+        <div>
+          <div class="name">Supastarter</div>
+          <div class="note">Next.js + Nuxt + SvelteKit &mdash; spread thin</div>
+        </div>
+        <div class="price-col">$349</div>
+      </div>
+      <div class="comp-row">
+        <div>
+          <div class="name">ShipFast</div>
+          <div class="note">Next.js only</div>
+        </div>
+        <div class="price-col">$199</div>
+      </div>
+      <div class="comp-row">
+        <div>
+          <div class="name">Others</div>
+          <div class="note">Various frameworks, varying quality</div>
+        </div>
+        <div class="price-col">$149&ndash;349</div>
+      </div>
+      <div class="comp-row highlight">
+        <div>
+          <div class="name">ShipNuxt</div>
+          <div class="note" style="color: rgba(34,197,94,0.7);">Nuxt 4 focused, production-ready, modern stack</div>
+        </div>
+        <div class="price-col">$49</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="container text-center">
+    <h2>Simple pricing, one-time payment</h2>
+    <p class="lead">No subscriptions. No upsells. Pay once, build forever.</p>
+    <div class="pricing-card">
+      <div class="pricing-card-header">
+        <div class="label">Complete Package</div>
+        <div class="price">$49</div>
+        <div class="price-note">One-time payment &middot; Lifetime access</div>
+      </div>
+      <div class="pricing-card-body">
+        <ul class="pricing-list">
+          <li><span class="check">&#10003;</span> Full source code (44 files)</li>
+          <li><span class="check">&#10003;</span> Nuxt 4.2 with app/ directory</li>
+          <li><span class="check">&#10003;</span> Better Auth (email + Google + GitHub)</li>
+          <li><span class="check">&#10003;</span> Stripe billing &amp; subscriptions</li>
+          <li><span class="check">&#10003;</span> Drizzle ORM (SQLite / Turso)</li>
+          <li><span class="check">&#10003;</span> Nuxt UI v4 (125+ components)</li>
+          <li><span class="check">&#10003;</span> Dashboard with sidebar nav</li>
+          <li><span class="check">&#10003;</span> Admin panel &amp; user management</li>
+          <li><span class="check">&#10003;</span> Resend transactional emails</li>
+          <li><span class="check">&#10003;</span> Landing page with pricing table</li>
+          <li><span class="check">&#10003;</span> TypeScript throughout</li>
+          <li><span class="check">&#10003;</span> Future updates included</li>
+        </ul>
+        <a href="https://merwander.gumroad.com/l/shipnuxt" class="btn btn-primary btn-large">Get ShipNuxt Now</a>
+        <p class="guarantee">Secure checkout via Gumroad</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container text-center">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-grid" style="text-align: left;">
+      <div class="faq-item">
+        <h3>Is this a template or a full application?</h3>
+        <p>It's a production-ready starter kit. You get a fully configured Nuxt 4 application with auth, billing, dashboard, and admin panel already wired together. Clone it, customize it, and ship your SaaS. It's not a tutorial or a demo &mdash; it's the foundation you build on.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is it so much cheaper than alternatives?</h3>
+        <p>Most competitors spread their effort across multiple frameworks (Next.js, Nuxt, SvelteKit) and charge $200-350. ShipNuxt is focused exclusively on Nuxt 4, which means a better product at a fraction of the cost. No framework tax.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why Better Auth instead of NextAuth/Auth.js?</h3>
+        <p>Better Auth is a modern, framework-agnostic auth library that works natively with Nuxt's server engine. It's simpler to configure, has first-class TypeScript support, and doesn't carry the baggage of the NextAuth ecosystem. It handles email/password, OAuth, email verification, and sessions cleanly.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why Drizzle instead of Prisma?</h3>
+        <p>Drizzle is lighter, faster, and gives you actual SQL control with full type safety. It works perfectly with SQLite for local development and Turso for production, keeping your stack lean. No binary dependencies, no heavy client generation step.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use a different database?</h3>
+        <p>The kit ships with SQLite (local) and Turso (production), but Drizzle supports PostgreSQL and MySQL as well. Swapping the database driver is straightforward since all queries go through Drizzle's typed API.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I get updates?</h3>
+        <p>Yes. You get access to all future updates. When Nuxt or any dependency releases a major version, the kit will be updated and you'll have access to the new version.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Stop rebuilding.<br>Start shipping.</h2>
+    <p>Your next SaaS is 44 files and one <code style="background: var(--bg-tertiary); padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">npm install</code> away.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="https://merwander.gumroad.com/l/shipnuxt" class="btn btn-primary btn-large">
+        Get ShipNuxt &mdash; $49
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#demo" class="btn btn-secondary btn-large">Preview Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>ShipNuxt &mdash; Built for developers who ship.</p>
+  </div>
+</footer>
+
+</body>
+</html>
